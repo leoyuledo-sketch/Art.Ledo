@@ -23,7 +23,7 @@
     <!-- Right: Image -->
     <div class="w-full md:w-3/5 relative order-1 md:order-2 min-h-[400px] md:min-h-screen">
       <img
-        src="/images/乐高.webp"
+        src="./images/乐高.webp"
         alt="Ledo 乐高忍者大型装置 - 香港旺角"
         class="absolute inset-0 w-full h-full object-cover"
         loading="lazy"

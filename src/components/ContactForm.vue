@@ -3,7 +3,7 @@
     <!-- Background -->
     <div class="absolute inset-0 z-0">
       <img
-        src="/images/工厂.webp"
+        src="./images/工厂.webp"
         alt="Ledo 制作工坊"
         class="w-full h-full object-cover"
         loading="lazy"
