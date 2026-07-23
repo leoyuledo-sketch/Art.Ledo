@@ -3,7 +3,7 @@
     <!-- Background Image -->
     <div class="absolute inset-0 z-0">
       <img
-        src="./images/乐高猫.webp"
+        :src="base + 'images/乐高猫.webp'"
         alt="Ledo 大型玻璃钢猫雕塑装置 - 东京涩谷"
         class="w-full h-full object-cover"
         fetchpriority="high"
@@ -65,6 +65,7 @@
 <script setup>
 import { inject } from 'vue'
 
+const base = import.meta.env.BASE_URL
 const activeTab = inject('activeTab')
 const switchTab = inject('switchTab')
 const openContact = inject('openContact')

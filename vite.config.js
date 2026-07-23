@@ -5,7 +5,7 @@ import vue from '@vitejs/plugin-vue'
 export default defineConfig({
   plugins: [vue()],
   // GitHub Pages 子路径部署时改为仓库名，如 '/ledo-website/'
-  base: './',
+  base: '/Art.Ledo/',
   build: {
     outDir: 'dist',
     assetsDir: 'assets',

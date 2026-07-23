@@ -3,7 +3,7 @@
     <!-- Left: Image -->
     <div class="w-full md:w-1/2 relative min-h-[400px] md:min-h-screen order-1">
       <img
-        src="./images/章鱼.webp"
+        :src="base + 'images/章鱼.webp'"
         alt="Ledo Jellycat 章鱼大型装置 - 城市商业广场"
         class="absolute inset-0 w-full h-full object-cover"
         loading="lazy"
@@ -45,6 +45,7 @@
 </template>
 
 <script setup>
+const base = import.meta.env.BASE_URL
 const services = [
   {
     title: '懂审美的设计转化',

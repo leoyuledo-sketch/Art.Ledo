@@ -4,7 +4,7 @@
     <div class="absolute inset-0 z-0">
       <div class="absolute inset-0 bg-gradient-to-br from-ledo-dark via-ledo-dark-purple to-ledo-darker"></div>
       <img
-        src="./images/工厂.webp"
+        :src="base + 'images/工厂.webp'"
         alt=""
         class="w-full h-full object-cover opacity-20"
         loading="lazy"
@@ -30,7 +30,7 @@
         <div class="relative">
           <div class="rounded-2xl overflow-hidden shadow-2xl">
             <img
-              src="./images/客服.webp"
+              :src="base + 'images/客服.webp'"
               alt="Ledo 专业客服团队"
               class="w-full h-80 md:h-96 object-cover"
               loading="lazy"
@@ -83,6 +83,7 @@
 <script setup>
 import { inject } from 'vue'
 
+const base = import.meta.env.BASE_URL
 const openContact = inject('openContact')
 
 const steps = [
