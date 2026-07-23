@@ -9,5 +9,15 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
+    // 大于此阈值的资源单独输出（避免图片内联到 JS）
+    assetsInlineLimit: 4096,
+    rollupOptions: {
+      output: {
+        // 代码分割：将 Vue 等大库单独打包
+        manualChunks: {
+          vue: ['vue'],
+        },
+      },
+    },
   },
 })

@@ -3,9 +3,10 @@
     <!-- Left: Image -->
     <div class="w-full md:w-1/2 relative min-h-[400px] md:min-h-screen order-1">
       <img
-        src="/images/章鱼.png"
+        src="/images/章鱼.webp"
         alt="Ledo Jellycat 章鱼大型装置 - 城市商业广场"
         class="absolute inset-0 w-full h-full object-cover"
+        loading="lazy"
       />
       <div class="absolute inset-0 bg-gradient-to-r from-transparent to-ledo-dark/20 md:to-ledo-gold/10"></div>
     </div>

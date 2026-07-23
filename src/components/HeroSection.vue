@@ -3,9 +3,10 @@
     <!-- Background Image -->
     <div class="absolute inset-0 z-0">
       <img
-        src="/images/乐高猫.png"
+        src="/images/乐高猫.webp"
         alt="Ledo 大型玻璃钢猫雕塑装置 - 东京涩谷"
         class="w-full h-full object-cover"
+        fetchpriority="high"
       />
       <div class="absolute inset-0 bg-gradient-to-r from-ledo-dark/80 via-ledo-dark/40 to-transparent"></div>
       <div class="absolute inset-0 bg-gradient-to-t from-ledo-dark/80 via-transparent to-ledo-dark/30"></div>

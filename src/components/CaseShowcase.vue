@@ -6,6 +6,7 @@
         :src="cases[activeIndex].bgImage"
         :alt="cases[activeIndex].title + '背景'"
         class="w-full h-full object-cover transition-all duration-700"
+        loading="lazy"
       />
       <div class="absolute inset-0 bg-gradient-to-b from-ledo-dark/70 via-ledo-dark/50 to-ledo-dark/80"></div>
     </div>
@@ -33,6 +34,7 @@
             :src="cases[activeIndex].image"
             :alt="cases[activeIndex].title"
             class="w-full h-64 md:h-80 object-cover transition-transform duration-500 group-hover:scale-105"
+            loading="lazy"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-ledo-dark/60 to-transparent"></div>
         </div>
@@ -97,7 +99,7 @@
                 :class="realIndex(i) === activeIndex ? 'border-ledo-gold shadow-lg shadow-ledo-gold/20' : 'border-transparent opacity-60 hover:opacity-90'"
               >
                 <div class="relative h-32 md:h-40">
-                  <img :src="item.image" :alt="item.title" class="w-full h-full object-cover" />
+                  <img :src="item.image" :alt="item.title" class="w-full h-full object-cover" loading="lazy" />
                   <div class="absolute inset-0 bg-gradient-to-t from-ledo-dark/90 to-transparent flex items-end p-3">
                     <div>
                       <p class="text-white font-bold text-sm">{{ item.shortTitle }}</p>
@@ -135,8 +137,8 @@ const cases = [
     shortTitle: '泡泡玛特',
     year: '20xx年',
     location: '上海万象城',
-    image: '/images/多张.png',
-    bgImage: '/images/多张.png',
+    image: '/images/多张.webp',
+    bgImage: '/images/多张.webp',
     desc: '高达数米的 IP 雕塑装置落地万象城广场，融合灯光效果与社交媒体打卡体验，成为城市热门地标。限量衍生品同步发售，引发排队热潮。',
     tags: ['IP装置', '灯光效果', '社交媒体打卡', '商业美陈'],
   },
@@ -145,8 +147,8 @@ const cases = [
     shortTitle: '蒙奇奇',
     year: '近期',
     location: '上海万象城',
-    image: '/images/猴子.png',
-    bgImage: '/images/猴子.png',
+    image: '/images/猴子.webp',
+    bgImage: '/images/猴子.webp',
     desc: '经典 IP 蒙奇奇以全新钢雕形态亮相，机械关节设计与经典萌系形象碰撞，吸引各年龄段游客驻足。周边商铺客流量提升显著。',
     tags: ['钢雕工艺', '经典IP', '机械风', '城市地标'],
   },
@@ -155,8 +157,8 @@ const cases = [
     shortTitle: '吉利猫',
     year: '近期',
     location: '上海万象城',
-    image: '/images/章鱼.png',
-    bgImage: '/images/章鱼.png',
+    image: '/images/章鱼.webp',
+    bgImage: '/images/章鱼.webp',
     desc: 'Jellycat 标志性章鱼装置，柔和灯光与暖色系材质营造温馨氛围，夜间亮灯后成为最佳拍照打卡点，连续多日登上社交平台热搜。',
     tags: ['灯光装置', '夜间打卡', '柔和材质', '社交热搜'],
   },
