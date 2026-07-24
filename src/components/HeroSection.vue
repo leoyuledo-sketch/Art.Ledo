@@ -22,13 +22,13 @@
 
         <!-- Tagline -->
         <p class="text-2xl md:text-4xl font-bold text-white mb-3 leading-tight animate-slide-up">
-          您的一站式美陈专家
+          {{ t('hero.tagline') }}
         </p>
         <p class="text-lg md:text-2xl text-white/90 mb-4 animate-slide-up" style="animation-delay: 0.1s;">
-          设计，沟通，落地
+          {{ t('hero.sub1') }}
         </p>
         <p class="text-lg md:text-2xl font-bold text-ledo-gold mb-10 animate-slide-up" style="animation-delay: 0.2s;">
-          我们包办。
+          {{ t('hero.sub2') }}
         </p>
 
         <!-- CTA Button -->
@@ -37,7 +37,7 @@
           class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-ledo-gold font-bold text-lg shadow-xl shadow-ledo-gold/20 transition-all duration-300 hover:bg-ledo-gold hover:text-white hover:-translate-y-1 animate-fade-in cursor-pointer"
           style="animation-delay: 0.4s;"
         >
-          联系我们
+          {{ t('nav.contact') }}
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
           </svg>
@@ -63,16 +63,17 @@
 </template>
 
 <script setup>
-import { inject } from 'vue'
+import { computed, inject } from 'vue'
 
 const base = import.meta.env.BASE_URL
 const activeTab = inject('activeTab')
 const switchTab = inject('switchTab')
 const openContact = inject('openContact')
+const t = inject('t')
 
-const tabs = [
-  { id: 'home', label: '首页' },
-  { id: 'cases', label: '过往案例' },
-  { id: 'process', label: '定制流程' },
-]
+const tabs = computed(() => [
+  { id: 'home', label: t('nav.home') },
+  { id: 'cases', label: t('nav.cases') },
+  { id: 'process', label: t('nav.process') },
+])
 </script>

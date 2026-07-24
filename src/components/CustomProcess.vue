@@ -16,12 +16,11 @@
     <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 w-full">
       <!-- Header -->
       <div class="mb-14">
-        <span class="section-label mb-4 inline-block">定制流程</span>
-        <h2 class="text-4xl md:text-6xl font-bold text-white mt-4 mb-4 leading-tight">
-          Ledo 把复杂的定制流程<br>变成丝滑的协作体验
+        <span class="section-label mb-4 inline-block">{{ t('process.label') }}</span>
+        <h2 class="text-4xl md:text-6xl font-bold text-white mt-4 mb-4 leading-tight" v-html="t('process.heading')">
         </h2>
         <p class="text-white/70 text-lg max-w-2xl">
-          您不必懂 FRP 工艺、不必找工厂、不必操心物流——我们全程替你跑完。
+          {{ t('process.sub') }}
         </p>
       </div>
 
@@ -39,15 +38,15 @@
           </div>
           <!-- Floating badge -->
           <div class="absolute -bottom-4 -right-4 bg-ledo-gold rounded-xl px-5 py-3 shadow-xl">
-            <p class="text-white text-sm font-bold">专业团队</p>
-            <p class="text-white/80 text-xs">7×24 响应</p>
+            <p class="text-white text-sm font-bold">{{ t('process.teamBadge') }}</p>
+            <p class="text-white/80 text-xs">{{ t('process.teamSub') }}</p>
           </div>
         </div>
 
         <!-- Right: Process Steps -->
         <div class="space-y-4">
           <div
-            v-for="(step, i) in steps"
+            v-for="(step, i) in t('process.steps')"
             :key="i"
             class="bg-ledo-gold rounded-xl p-5 md:p-6 flex items-start gap-4 transition-all duration-300 hover:scale-[1.02] hover:shadow-lg hover:shadow-ledo-gold/20"
           >
@@ -63,13 +62,13 @@
           <!-- Bottom description -->
           <div class="pt-4">
             <p class="text-white/60 text-sm leading-relaxed">
-              我们将与您讨论定制需求、图纸、大概报价与交付时间线；富有经验的专业设计师团队，有审美，高效率，懂要求，为您私人定制。
+              {{ t('process.footer') }}
             </p>
           </div>
 
           <!-- CTA -->
           <button @click="openContact" class="btn-gold w-full md:w-auto">
-            开始您的定制项目
+            {{ t('process.cta') }}
             <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
             </svg>
@@ -85,23 +84,5 @@ import { inject } from 'vue'
 
 const base = import.meta.env.BASE_URL
 const openContact = inject('openContact')
-
-const steps = [
-  {
-    title: '沟通需求',
-    desc: '了解您的品牌调性、场地条件与预算范围，梳理核心诉求。',
-  },
-  {
-    title: '设计美工',
-    desc: '专业设计师团队出图，多轮调整至满意，确认材质与工艺细节。',
-  },
-  {
-    title: '制作样品',
-    desc: '工厂打样，品控确认，确保成品质感与设计稿一致。',
-  },
-  {
-    title: '交付成品',
-    desc: '物流配送至指定地点，可选现场安装指导，客户验收交付。',
-  },
-]
+const t = inject('t')
 </script>

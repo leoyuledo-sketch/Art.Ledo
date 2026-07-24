@@ -8,13 +8,13 @@
             Ledo
           </h3>
           <p class="text-white/60 text-sm leading-relaxed max-w-xs">
-            您的一站式美陈专家。设计、沟通、落地，我们包办。用创意令城市添彩。
+            {{ t('footer.tagline') }}
           </p>
         </div>
 
         <!-- Quick Links -->
         <div>
-          <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">快速导航</h4>
+          <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">{{ t('footer.quickLinks') }}</h4>
           <ul class="space-y-2">
             <li v-for="link in links" :key="link.id">
               <button
@@ -29,7 +29,7 @@
 
         <!-- Contact -->
         <div>
-          <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">联系方式</h4>
+          <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">{{ t('footer.contact') }}</h4>
           <ul class="space-y-2 text-white/60 text-sm">
             <li>
               <a :href="'mailto:' + contactEmail" class="hover:text-ledo-gold transition-colors flex items-center gap-2">
@@ -51,10 +51,10 @@
       <!-- Divider -->
       <div class="border-t border-white/10 pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
         <p class="text-white/40 text-xs">
-          © 2026 Ledo. All rights reserved. 始于创意，终于落地。
+          {{ t('footer.copyright') }}
         </p>
         <p class="text-white/30 text-xs font-serif italic">
-          Designed & built with passion
+          {{ t('footer.built') }}
         </p>
       </div>
     </div>
@@ -62,15 +62,16 @@
 </template>
 
 <script setup>
-import { inject } from 'vue'
+import { inject, computed } from 'vue'
 
 const switchTab = inject('switchTab')
+const t = inject('t')
 
 const contactEmail = 'carlng@ledoads.com'
 
-const links = [
-  { id: 'home', label: '首页' },
-  { id: 'cases', label: '过往案例' },
-  { id: 'process', label: '定制流程' },
-]
+const links = computed(() => [
+  { id: 'home', label: t('nav.home') },
+  { id: 'cases', label: t('nav.cases') },
+  { id: 'process', label: t('nav.process') },
+])
 </script>

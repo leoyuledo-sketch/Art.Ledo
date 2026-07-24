@@ -3,7 +3,7 @@
     <!-- Background -->
     <div class="absolute inset-0 z-0">
       <img
-        :src="cases[activeIndex].bgImage"
+        :src="caseImages[activeIndex].bg"
         :alt="cases[activeIndex].title + '背景'"
         class="w-full h-full object-cover transition-all duration-700"
         loading="lazy"
@@ -15,12 +15,11 @@
     <div class="relative z-10 max-w-7xl mx-auto px-6 py-20 md:py-28">
       <!-- Header -->
       <div class="mb-12">
-        <span class="section-label mb-4 inline-block">过往案例</span>
-        <h2 class="text-4xl md:text-6xl font-bold text-white mt-4 mb-4 max-w-4xl leading-tight">
-          从邮筒到城市中心，<br>我们都能创造亮点
+        <span class="section-label mb-4 inline-block">{{ t('cases.label') }}</span>
+        <h2 class="text-4xl md:text-6xl font-bold text-white mt-4 mb-4 max-w-4xl leading-tight" v-html="t('cases.heading')">
         </h2>
         <button @click="openContact" class="inline-flex items-center gap-2 text-ledo-gold font-medium hover:gap-3 transition-all cursor-pointer bg-transparent border-0">
-          查看更多落地项目
+          {{ t('cases.viewMore') }}
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
           </svg>
@@ -31,7 +30,7 @@
       <div class="mb-10 grid md:grid-cols-2 gap-8 items-center">
         <div class="relative rounded-2xl overflow-hidden shadow-2xl group">
           <img
-            :src="cases[activeIndex].image"
+            :src="caseImages[activeIndex].main"
             :alt="cases[activeIndex].title"
             class="w-full h-64 md:h-80 object-cover transition-transform duration-500 group-hover:scale-105"
             loading="lazy"
@@ -73,7 +72,7 @@
         <button
           @click="prev"
           class="flex-shrink-0 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-ledo-gold transition-all"
-          aria-label="上一个案例"
+          :aria-label="t('cases.prev')"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
@@ -99,10 +98,10 @@
                 :class="realIndex(i) === activeIndex ? 'border-ledo-gold shadow-lg shadow-ledo-gold/20' : 'border-transparent opacity-60 hover:opacity-90'"
               >
                 <div class="relative h-32 md:h-40">
-                  <img :src="item.image" :alt="item.title" class="w-full h-full object-cover" loading="lazy" />
+                  <img :src="caseImages[realIndex(i)].main" :alt="item.title" class="w-full h-full object-cover" loading="lazy" />
                   <div class="absolute inset-0 bg-gradient-to-t from-ledo-dark/90 to-transparent flex items-end p-3">
-                    <div>
-                      <p class="text-white font-bold text-sm">{{ item.shortTitle }}</p>
+                    <div class="min-w-0">
+                      <p class="text-white font-bold text-sm truncate">{{ item.shortTitle }}</p>
                       <p class="text-white/60 text-xs">{{ item.location }}</p>
                     </div>
                   </div>
@@ -115,7 +114,7 @@
         <button
           @click="next"
           class="flex-shrink-0 w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center text-white hover:bg-ledo-gold transition-all"
-          aria-label="下一个案例"
+          :aria-label="t('cases.next')"
         >
           <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -130,44 +129,24 @@
 import { ref, computed, onMounted, onUnmounted, nextTick, inject } from 'vue'
 
 const openContact = inject('openContact')
+const t = inject('t')
 
 const base = import.meta.env.BASE_URL
 
-const cases = [
-  {
-    title: '泡泡玛特合作项目',
-    shortTitle: '泡泡玛特',
-    year: '20xx年',
-    location: '上海万象城',
-    image: base + 'images/多张.webp',
-    bgImage: base + 'images/多张.webp',
-    desc: '高达数米的 IP 雕塑装置落地万象城广场，融合灯光效果与社交媒体打卡体验，成为城市热门地标。限量衍生品同步发售，引发排队热潮。',
-    tags: ['IP装置', '灯光效果', '社交媒体打卡', '商业美陈'],
-  },
-  {
-    title: '蒙奇奇合作项目',
-    shortTitle: '蒙奇奇',
-    year: '近期',
-    location: '上海万象城',
-    image: base + 'images/猴子.webp',
-    bgImage: base + 'images/猴子.webp',
-    desc: '经典 IP 蒙奇奇以全新钢雕形态亮相，机械关节设计与经典萌系形象碰撞，吸引各年龄段游客驻足。周边商铺客流量提升显著。',
-    tags: ['钢雕工艺', '经典IP', '机械风', '城市地标'],
-  },
-  {
-    title: '吉利猫合作项目',
-    shortTitle: '吉利猫',
-    year: '近期',
-    location: '上海万象城',
-    image: base + 'images/章鱼.webp',
-    bgImage: base + 'images/章鱼.webp',
-    desc: 'Jellycat 标志性章鱼装置，柔和灯光与暖色系材质营造温馨氛围，夜间亮灯后成为最佳拍照打卡点，连续多日登上社交平台热搜。',
-    tags: ['灯光装置', '夜间打卡', '柔和材质', '社交热搜'],
-  },
+const cases = computed(() => t('cases.items'))
+
+// Image paths stay hardcoded (same across all languages)
+const caseImages = [
+  { main: base + 'images/多张.webp', bg: base + 'images/多张.webp' },
+  { main: base + 'images/猴子.webp', bg: base + 'images/猴子.webp' },
+  { main: base + 'images/章鱼.webp', bg: base + 'images/章鱼.webp' },
 ]
 
 // Triple the items: [clone-left, original, clone-right]
-const loopItems = computed(() => [...cases, ...cases, ...cases])
+const loopItems = computed(() => {
+  const items = cases.value
+  return [...items, ...items, ...items]
+})
 
 const activeIndex = ref(0)
 const trackRef = ref(null)
@@ -183,10 +162,10 @@ const visibleCards = computed(() => {
   return 3
 })
 
-const realIndex = (loopI) => loopI % cases.length
+const realIndex = (loopI) => loopI % cases.value.length
 
 const step = () => cardWidth.value + GAP
-const BASE = () => cases.length * step() // offset of middle group first item
+const BASE = () => cases.value.length * step() // offset of middle group first item
 
 // Go to a specific case, always choosing the shortest sliding path
 const goTo = (targetRealIndex) => {
@@ -199,8 +178,8 @@ const goTo = (targetRealIndex) => {
   // All 3 possible offsets for this realIndex across clone groups
   const candidates = [
     targetRealIndex * s,                    // left group
-    (targetRealIndex + cases.length) * s,   // middle group
-    (targetRealIndex + cases.length * 2) * s // right group
+    (targetRealIndex + cases.value.length) * s,   // middle group
+    (targetRealIndex + cases.value.length * 2) * s // right group
   ]
 
   // Pick the one closest to current offset for shortest slide distance
@@ -218,17 +197,17 @@ const goTo = (targetRealIndex) => {
 }
 
 const next = () => {
-  goTo((activeIndex.value + 1) % cases.length)
+  goTo((activeIndex.value + 1) % cases.value.length)
 }
 
 const prev = () => {
-  goTo((activeIndex.value - 1 + cases.length) % cases.length)
+  goTo((activeIndex.value - 1 + cases.value.length) % cases.value.length)
 }
 
 const onTrackTransitionEnd = () => {
   isTransitioning.value = false
   const s = step()
-  const n = cases.length
+  const n = cases.value.length
   // Normalize back to middle group range [n*s, (2n-1)*s]
   while (trackOffset.value >= n * 2 * s) {
     trackOffset.value -= n * s
