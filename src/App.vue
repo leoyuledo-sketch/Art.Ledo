@@ -15,21 +15,23 @@
 
       <main>
         <Transition name="tab" mode="out-in">
-          <!-- 首页 Tab -->
-          <div v-if="activeTab === 'home'" key="home">
-            <ServiceIntro />
-            <OurServices />
-          </div>
+          <KeepAlive>
+            <!-- 首页 Tab -->
+            <div v-if="activeTab === 'home'" key="home">
+              <ServiceIntro />
+              <OurServices />
+            </div>
 
-          <!-- 过往案例 Tab -->
-          <div v-else-if="activeTab === 'cases'" key="cases">
-            <CaseShowcase />
-          </div>
+            <!-- 过往案例 Tab -->
+            <div v-else-if="activeTab === 'cases'" key="cases">
+              <CaseShowcase />
+            </div>
 
-          <!-- 定制流程 Tab -->
-          <div v-else-if="activeTab === 'process'" key="process">
-            <CustomProcess />
-          </div>
+            <!-- 定制流程 Tab -->
+            <div v-else-if="activeTab === 'process'" key="process">
+              <CustomProcess />
+            </div>
+          </KeepAlive>
         </Transition>
       </main>
 
